@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dinesh — Chemical engineer who codes. Master's student in Chemical Engineering at IISc Bengaluru working on molecular simulation of CO2/N2 separation in graphene oxide membranes, scientific Python open source, and AI-automated workflows.">
+  <meta name="color-scheme" content="light dark">
+  <title>Dinesh — Chemical Engineer Who Codes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Dinesh — Back to top">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,2 20.66,7 20.66,17 12,22 3.34,17 3.34,7" stroke="currentColor" stroke-width="1.75" fill="none"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          <circle cx="7.4" cy="12" r="1.4" fill="var(--accent-oxide)"/>
+          <circle cx="16.6" cy="12" r="1.4" fill="var(--accent-oxide)"/>
+        </svg>
+        <span class="brand-name">Dinesh</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle dark or light mode"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications &amp; Talks</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero-canvas-wrap" aria-hidden="true">
+        <canvas id="go-canvas"></canvas>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="hero-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>IISc Bengaluru &middot; Chemical Engineering</span>
+        </p>
+        <h1 class="hero-title" id="hero-heading">Dinesh</h1>
+        <p class="hero-tagline">Chemical engineer who codes</p>
+        <p class="hero-intro">
+          Master&rsquo;s student in Chemical Engineering at the Indian Institute of Science (IISc),
+          Bengaluru, studying molecular simulation of CO<sub>2</sub>/N<sub>2</sub> separation in
+          graphene oxide membranes. Open-source contributor to scientific Python projects and
+          builder of AI-automated workflows with Google Antigravity.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#research">Explore Research</a>
+          <a class="btn btn-secondary" href="#open-source">Open Source Work</a>
+        </div>
+
+        <div class="hero-legend" aria-hidden="true">
+          <span class="legend-item">
+            <span class="legend-molecule legend-co2">
+              <i></i><i></i><i></i>
+            </span>
+            <span>CO<sub>2</sub></span>
+          </span>
+          <span class="legend-item">
+            <span class="legend-molecule legend-n2">
+              <i></i><i></i>
+            </span>
+            <span>N<sub>2</sub></span>
+          </span>
+          <span class="legend-item">
+            <span class="legend-layer"></span>
+            <span>Graphene Oxide Layers</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">01 / About</p>
+          <h2 class="section-title" id="about-heading">Engineering fundamentals, software craft, and molecular simulation</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative reveal">
+            <p>
+              Originally from <strong>Jalore, Rajasthan</strong>, my path bridges classical chemical
+              engineering and modern software development. I began with a BTech in Chemical
+              Engineering at <strong>NIT Jaipur</strong>, building a strong foundation in
+              thermodynamics, transport phenomena, and process systems.
+            </p>
+            <p>
+              After graduating, I spent about <strong>1.5 years as a software engineer in
+              Gurgaon</strong>, sharpening my engineering habits around clean architecture, testing,
+              and collaborative codebases. That industry experience directly shapes how I write
+              scientific code and contribute to open-source tools today.
+            </p>
+            <p>
+              Currently, I am a Master&rsquo;s student in Chemical Engineering at the
+              <strong>Indian Institute of Science (IISc), Bengaluru</strong>, researching gas
+              separation in nanoporous graphene oxide membranes through atomistic simulations.
+              Outside the cluster, I contribute to scientific Python ecosystems and build
+              AI-automated workflows and agents using <strong>Google Antigravity</strong>.
+            </p>
+          </div>
+
+          <ol class="timeline reveal" aria-label="Academic and career timeline">
+            <li class="timeline-item">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <p class="timeline-meta">Present &middot; Bengaluru</p>
+              <h3 class="timeline-title">Indian Institute of Science (IISc)</h3>
+              <p class="timeline-role">Master&rsquo;s Student, Chemical Engineering</p>
+              <p class="timeline-desc">
+                Molecular simulation of CO<sub>2</sub>/N<sub>2</sub> separation in graphene oxide
+                membranes in Prof. K. Ganapathy Ayappa&rsquo;s group.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <p class="timeline-meta">~1.5 Years &middot; Gurgaon</p>
+              <h3 class="timeline-title">Software Engineer</h3>
+              <p class="timeline-role">Industry Engineering Experience</p>
+              <p class="timeline-desc">
+                Worked on production software engineering before returning to graduate research at
+                the intersection of computation and chemical engineering.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <p class="timeline-meta">Undergraduate &middot; Jaipur</p>
+              <h3 class="timeline-title">NIT Jaipur</h3>
+              <p class="timeline-role">BTech, Chemical Engineering</p>
+              <p class="timeline-desc">
+                Core training in chemical engineering thermodynamics, fluid mechanics, heat and mass
+                transfer, and computational modeling.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESEARCH -->
+    <section class="section section-alt" id="research" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">02 / Research</p>
+          <h2 class="section-title" id="research-heading">CO<sub>2</sub>/N<sub>2</sub> Separation in Graphene Oxide Membranes</h2>
+          <p class="section-subtitle">
+            Prof. K. Ganapathy Ayappa&rsquo;s Research Group &middot; Department of Chemical Engineering, IISc Bengaluru
+          </p>
+        </div>
+
+        <figure class="research-figure reveal">
+          <div class="research-image-frame">
+            <img
+              src="assets/go-membrane.webp"
+              alt="Scientific illustration of linear CO2 and diatomic N2 gas molecules diffusing through the interlayer nanochannel between two parallel oxygen-functionalized graphene oxide sheets"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption class="research-caption">
+            Atomistic view of CO<sub>2</sub>, N<sub>2</sub>, and trace moisture molecules navigating
+            the confined interlayer channel between oxidized graphene oxide (GO) sheets.
+          </figcaption>
+        </figure>
+
+        <div class="research-grid">
+          <article class="card reveal">
+            <p class="card-kicker">Computational Methods</p>
+            <h3 class="card-title">GCMC &amp; Molecular Dynamics on HPC</h3>
+            <p class="card-text">
+              Combining equilibrium sorption and transport simulations across CPU and GPU
+              high-performance computing architectures to capture molecular-level separation
+              mechanisms inside layered GO nanochannels.
+            </p>
+            <ul class="detail-list">
+              <li>
+                <strong>Grand Canonical Monte Carlo (GCMC):</strong> Gas adsorption and mixture
+                selectivity using <code>RASPA</code> and GPU-accelerated <code>gRASPA</code>.
+              </li>
+              <li>
+                <strong>Molecular Dynamics (MD):</strong> Nanoscale transport and dynamical
+                trajectories simulated with <code>LAMMPS</code> on an HPC cluster.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <p class="card-kicker">Current Investigations</p>
+            <h3 class="card-title">Transport, Selectivity &amp; Moisture Effects</h3>
+            <p class="card-text">
+              Connecting atomistic trajectories to macroscopic membrane performance metrics relevant
+              to carbon capture and flue-gas separation conditions.
+            </p>
+            <ul class="detail-list">
+              <li>
+                <strong>Gas Diffusion Coefficients:</strong> Computing self- and transport
+                diffusivities of CO<sub>2</sub> and N<sub>2</sub> under nanoconfinement.
+              </li>
+              <li>
+                <strong>Robeson Plot Analysis:</strong> Benchmarking permeability&ndash;selectivity
+                trade-offs against upper-bound membrane limits.
+              </li>
+              <li>
+                <strong>Effect of Moisture:</strong> Evaluating ternary
+                CO<sub>2</sub>/N<sub>2</sub>/water interactions and how humidity alters separation
+                performance.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PUBLICATIONS & TALKS -->
+    <section class="section" id="publications" aria-labelledby="publications-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">03 / Publications &amp; Talks</p>
+          <h2 class="section-title" id="publications-heading">Research Output &amp; Presentations</h2>
+        </div>
+
+        <div class="pub-list">
+          <article class="pub-card reveal">
+            <div class="pub-badges">
+              <span class="badge badge-accent">Preprint</span>
+              <span class="badge">ChemRxiv</span>
+              <span class="badge">Solo Author</span>
+            </div>
+            <h3 class="pub-title">Solo-Author Preprint on ChemRxiv</h3>
+            <p class="pub-meta">Indian Institute of Science (IISc) affiliation</p>
+            <p class="pub-desc">
+              Published as a sole-author preprint on ChemRxiv under IISc affiliation.
+            </p>
+          </article>
+
+          <article class="pub-card reveal">
+            <div class="pub-badges">
+              <span class="badge badge-blue">Symposium Talk</span>
+              <span class="badge">IISc Research Group</span>
+            </div>
+            <h3 class="pub-title">
+              &ldquo;CO<sub>2</sub>/N<sub>2</sub> Separation in Graphene Oxide Membranes: A Molecular Simulation Study&rdquo;
+            </h3>
+            <p class="pub-meta">Research Group Symposium &middot; Prof. K. Ganapathy Ayappa&rsquo;s Group, IISc Bengaluru</p>
+            <p class="pub-desc">
+              Presented atomistic GCMC and MD simulation methods and findings on gas adsorption,
+              diffusion, and separation behavior in graphene oxide membranes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OPEN SOURCE -->
+    <section class="section section-alt" id="open-source" aria-labelledby="opensource-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">04 / Open Source</p>
+          <h2 class="section-title" id="opensource-heading">Contributing to Scientific Python</h2>
+        </div>
+
+        <div class="oss-hero-bar reveal">
+          <div class="oss-stat">
+            <span class="oss-number">29+</span>
+            <span class="oss-label">Merged Pull Requests</span>
+          </div>
+          <div class="oss-summary">
+            <p>
+              Active open-source contributor across the scientific Python ecosystem, collaborating
+              with maintainers on data structures, coordinate transformations, and high-energy
+              physics I/O tools.
+            </p>
+            <p class="oss-goal">
+              <span class="badge badge-accent">Goal</span>
+              <span>Interested in participating in <strong>Google Summer of Code 2027</strong>.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="oss-grid">
+          <article class="card reveal">
+            <div class="oss-org-header">
+              <p class="card-kicker">Organization</p>
+              <h3 class="card-title">spacetelescope</h3>
+            </div>
+            <p class="card-text">
+              Merged contributions to core astronomical Python libraries used in space telescope
+              calibration and science pipelines.
+            </p>
+            <div class="tag-row" aria-label="Repositories contributed to">
+              <span class="code-tag">stdatamodels</span>
+              <span class="code-tag">gwcs</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="oss-org-header">
+              <p class="card-kicker">Organization</p>
+              <h3 class="card-title">scikit-hep</h3>
+            </div>
+            <p class="card-text">
+              Merged contributions to pure-Python data analysis tooling built for the high-energy
+              physics community.
+            </p>
+            <div class="tag-row" aria-label="Repositories contributed to">
+              <span class="code-tag">uproot</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROJECTS -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">05 / Projects</p>
+          <h2 class="section-title" id="projects-heading">Selected Projects</h2>
+          <p class="section-subtitle">
+            Space reserved for upcoming simulation tools, open-source software, and AI-automated workflows.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-placeholder reveal">
+            <div class="placeholder-top">
+              <span class="placeholder-index">01</span>
+              <span class="badge">Coming Soon</span>
+            </div>
+            <h3 class="placeholder-title">Future Project</h3>
+            <p class="placeholder-desc">
+              Placeholder card reserved for an upcoming project write-up and details.
+            </p>
+          </article>
+
+          <article class="project-placeholder reveal">
+            <div class="placeholder-top">
+              <span class="placeholder-index">02</span>
+              <span class="badge">Coming Soon</span>
+            </div>
+            <h3 class="placeholder-title">Future Project</h3>
+            <p class="placeholder-desc">
+              Placeholder card reserved for an upcoming project write-up and details.
+            </p>
+          </article>
+
+          <article class="project-placeholder reveal">
+            <div class="placeholder-top">
+              <span class="placeholder-index">03</span>
+              <span class="badge">Coming Soon</span>
+            </div>
+            <h3 class="placeholder-title">Future Project</h3>
+            <p class="placeholder-desc">
+              Placeholder card reserved for an upcoming project write-up and details.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SKILLS -->
+    <section class="section section-alt" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">06 / Skills</p>
+          <h2 class="section-title" id="skills-heading">Technical Toolkit</h2>
+          <p class="section-subtitle">
+            Spanning molecular simulation, chemical engineering theory, high-performance computing,
+            scientific software, and AI automation.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-icon-wrap">
+              <img src="assets/icon-python.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </div>
+            <h3 class="skill-name">Python</h3>
+            <p class="skill-desc">Scientific computing, data analysis, and open-source software engineering.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon-wrap">
+              <img src="assets/icon-lammps.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </div>
+            <h3 class="skill-name">LAMMPS</h3>
+            <p class="skill-desc">Classical molecular dynamics simulations of gas transport in membranes.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon-wrap">
+              <img src="assets/icon-raspa.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </div>
+            <h3 class="skill-name">RASPA</h3>
+            <p class="skill-desc">Grand Canonical Monte Carlo adsorption with RASPA and GPU gRASPA.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon-wrap">
+              <img src="assets/icon-molecular-simulation.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </div>
+            <h3 class="skill-name">Molecular Simulation</h3>
+            <p class="skill-desc">Atomistic modeling of CO<sub>2</sub>/N<sub>2</sub>/water mixtures in GO nanochannels.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon-wrap">
+              <img src="assets/icon-thermodynamics.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </div>
+            <h3 class="skill-name">Thermodynamics</h3>
+            <p class="skill-desc">Sorption equilibria, diffusion analysis, and Robeson separation bounds.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon-wrap">
+              <img src="assets/icon-hpc.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </div>
+            <h3 class="skill-name">HPC</h3>
+            <p class="skill-desc">Parallel CPU clusters and GPU-accelerated molecular simulation workflows.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon-wrap">
+              <img src="assets/icon-ai-automation.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </div>
+            <h3 class="skill-name">AI Automation</h3>
+            <p class="skill-desc">Building AI-automated workflows and agents with Google Antigravity.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon-wrap">
+              <img src="assets/icon-web-development.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </div>
+            <h3 class="skill-name">Web Development</h3>
+            <p class="skill-desc">Clean, fast, accessible interfaces built with plain HTML, CSS, and JavaScript.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-identity">
+        <strong>Dinesh</strong> &middot; Jalore, Rajasthan &middot; IISc Bengaluru
+      </p>
+      <a class="footer-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
