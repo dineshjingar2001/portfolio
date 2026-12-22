@@ -396,8 +396,37 @@ code {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   margin-top: 30px;
+}
+
+.hero-social {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--header-bg);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.social-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--surface);
 }
 
 .btn {
@@ -843,9 +872,23 @@ code {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 8px 10px;
   font-size: 0.92rem;
   color: var(--text);
+}
+
+.inline-ext-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.inline-ext-link:hover {
+  color: var(--accent-hover);
 }
 
 .oss-grid {
@@ -879,6 +922,34 @@ code {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card .placeholder-top {
+  margin-bottom: 16px;
+}
+
+.project-title {
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.project-card .tag-row {
+  margin-top: auto;
+  padding-top: 18px;
 }
 
 .project-placeholder {
@@ -979,6 +1050,27 @@ code {
   color: var(--text-secondary);
 }
 
+.skills-extra {
+  margin-top: 24px;
+  padding: 24px 28px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.skills-extra-tags {
+  margin-top: 10px;
+}
+
+.skills-cert-note {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
@@ -1001,6 +1093,24 @@ code {
 .footer-identity strong {
   color: var(--text);
   font-weight: 600;
+}
+
+.footer-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.footer-links a {
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
 }
 
 .footer-top {
@@ -1145,6 +1255,20 @@ code {
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .hero-social {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .social-pill {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .skills-extra {
+    padding: 20px;
   }
 
   .btn {
